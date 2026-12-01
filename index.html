@@ -56,6 +56,56 @@
   ul.links { padding-left: 20px; margin: 0; color: var(--body); }
   ul.links li { margin-bottom: 8px; }
   footer { border-top: 1px solid var(--line); padding: 24px 0 48px; font-size: 0.9rem; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+  .chip { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1px solid #b0b0b0; background: #fff; color: var(--ink); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .chip:focus-visible { outline: 3px solid var(--blue-light); outline-offset: 2px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .tag { font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--blue-light); color: var(--blue); }
+  [hidden] { display: none !important; }
+  td.cat, th.cat { font-weight: 700; color: var(--ink); background: var(--paper); min-width: 140px; }
+  td.portal { background: var(--blue-light); color: var(--ink); }
+  .mock { background: var(--paper); border-radius: 12px; overflow: hidden; margin: 0 0 8px; font-size: 0.9rem; color: var(--ink); }
+  .mock .hd { background: var(--blue); color: #fff; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 14px 24px; }
+  .mock .hd b.logo { font-size: 1.15rem; }
+  .mock .hd span.nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .mock .hd .user { color: var(--blue-light); }
+  .mock .bd { padding: 24px; }
+  .mock h3.t { font-size: 1.6rem; margin: 0 0 4px; }
+  .mock .sub { margin: 0 0 20px; }
+  .mock .cols { display: grid; gap: 16px; }
+  @media (min-width: 760px) { .mock .cols.j { grid-template-columns: 5fr 3fr; } .mock .cols.d2 { grid-template-columns: 1fr 1fr; } .mock .stats { grid-template-columns: repeat(3, 1fr) !important; } }
+  .mock .box { background: #fff; border-radius: 12px; padding: 20px; }
+  .mock .box.est { background: var(--blue-faint); align-self: start; }
+  .mock .box h4 { font-size: 1.05rem; margin: 0 0 12px; }
+  .mock .lbl { font-weight: 700; font-size: 0.8rem; margin: 12px 0 6px; }
+  .mock .opts { display: flex; gap: 8px; }
+  .mock .opt { padding: 8px 20px; border-radius: 8px; border: 1px solid #b0b0b0; background: #fff; font-weight: 700; }
+  .mock .opt.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .mock .inp { border: 1px solid #b0b0b0; border-radius: 8px; padding: 10px 14px; background: #fff; }
+  .mock .help { color: var(--body); font-size: 0.8rem; margin: 6px 0 0; }
+  .mock .chk { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
+  .mock .chk i { width: 22px; height: 22px; border-radius: 4px; background: var(--blue); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 0.8rem; flex: none; }
+  .mock .btn { display: block; text-align: center; padding: 12px 20px; border-radius: 8px; font-weight: 700; background: var(--blue); color: #fff; margin-top: 8px; }
+  .mock .btn.out { background: #fff; color: var(--blue); border: 1px solid var(--blue); margin-top: 0; margin-bottom: 12px; }
+  .mock .row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+  .mock .row span { color: var(--body); }
+  .mock .stats { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 16px; }
+  .mock .stat small { display: block; color: var(--body); font-size: 0.8rem; }
+  .mock .stat strong { font-size: 1.7rem; }
+  .mock .bar { height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; margin-top: 12px; }
+  .mock .bar i { display: block; height: 100%; width: 33.4%; background: #2dc75c; }
+  .mock .mnote { color: var(--body); font-size: 0.8rem; margin: 8px 0 0; }
+  .flow { display: grid; gap: 12px; grid-template-columns: 1fr; counter-reset: ph; }
+  @media (min-width: 720px) { .flow { grid-template-columns: repeat(3, 1fr); } }
+  .phase { background: var(--paper); border-radius: 12px; padding: 20px; }
+  .phase .b { width: 36px; height: 36px; border-radius: 50%; background: var(--purple-light); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 10px; }
+  .phase h3 { font-size: 1.05rem; }
+  .phase .wp { background: var(--blue-light); border-radius: 8px; padding: 12px; font-size: 0.9rem; color: var(--ink); }
+  .phase .wp b { display: block; color: var(--blue); font-size: 0.8rem; margin-bottom: 4px; }
+  figcaption { font-size: 0.85rem; color: var(--body); margin: 0 0 24px; }
+  figure { margin: 0; }
   @media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
@@ -70,44 +120,160 @@
 
 <section id="wnioski">
   <h2>Wnioski</h2>
+  <p>Kategorie odpowiadają torom blueprintu z Miro. Wybierz kategorię, aby przefiltrować wnioski i macierz blueprintu poniżej.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filtr kategorii" hidden>
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
+    <button class="chip" type="button" data-filter="pracownik" aria-pressed="false">Pracownik</button>
+    <button class="chip" type="button" data-filter="hr" aria-pressed="false">Pracodawca i HR</button>
+    <button class="chip" type="button" data-filter="portal" aria-pressed="false">Portal</button>
+    <button class="chip" type="button" data-filter="admin" aria-pressed="false">Administracja planu</button>
+    <button class="chip" type="button" data-filter="systemy" aria-pressed="false">Systemy zewnętrzne</button>
+  </div>
   <div class="grid two">
 
-    <article class="card">
+    <article class="card" data-cat="pracownik portal">
       <span class="num">1</span>
       <h3>Usługa ma 6 faz, a portal wspiera każdą z nich</h3>
+      <div class="tags"><span class="tag">Pracownik</span><span class="tag">Portal</span></div>
       <p>Od zatwierdzenia planu, przez zaproszenie, zapis i okres oszczędzania, po decyzję przy dojrzałości oraz wykonanie opcji i dostawę akcji. W każdej fazie portal pełni inną rolę: konfiguracja, oferta, formularz, saldo, symulacja, zlecenie.</p>
       <p class="src">Źródła: blueprint w Miro, diagram we FigJam</p>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="hr admin systemy">
       <span class="num">2</span>
       <h3>Portal łączy trzy strony i kilka systemów zewnętrznych</h3>
+      <div class="tags"><span class="tag">Pracodawca i HR</span><span class="tag">Administracja planu</span><span class="tag">Systemy zewnętrzne</span></div>
       <p>Blueprint ma 5 torów: pracownik, pracodawca i HR, portal, administracja planu oraz systemy zewnętrzne (HR i payroll, savings carrier, broker i rejestr akcji, HMRC). Najwięcej ryzyka leży w przekazaniach danych między portalem a tymi systemami, dlatego integracje warto opisać jako pierwsze.</p>
       <p class="src">Źródło: blueprint w Miro</p>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="pracownik portal">
       <span class="num">3</span>
       <h3>Dwa ekrany pokrywają fazy 2 do 5, ale nie całość</h3>
+      <div class="tags"><span class="tag">Pracownik</span><span class="tag">Portal</span></div>
       <p>Ekran „Join plan" obsługuje zaproszenie i zapis, a „My Sharesave" okres oszczędzania. Brakuje ekranu decyzji przy dojrzałości (kupić akcje czy odebrać oszczędności) oraz widoków administratora dla faz 1 i 6.</p>
       <p class="src">Źródło: ekrany w Figmie</p>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="admin systemy">
       <span class="num">4</span>
       <h3>Przepisy wyznaczają konfigurację planu</h3>
+      <div class="tags"><span class="tag">Administracja planu</span><span class="tag">Systemy zewnętrzne</span></div>
       <p>Plan musi być otwarty dla wszystkich uprawnionych pracowników, zgłoszony do HMRC z samocertyfikacją i powiązany z umową oszczędnościową w banku lub building society. Po stronie raportowania dochodzi roczny raport ERS. Pracownik może zapłacić podatek od zysków kapitałowych przy sprzedaży akcji.</p>
       <p class="src">Źródła: <a href="#zrodla-hmrc">wykaz źródeł HMRC poniżej</a></p>
     </article>
 
-    <article class="card">
+    <article class="card" data-cat="portal systemy">
       <span class="num">5</span>
       <h3>Wybór dostawcy powinien wynikać z checklisty, nie z założeń</h3>
+      <div class="tags"><span class="tag">Portal</span><span class="tag">Systemy zewnętrzne</span></div>
       <p>Zakres funkcji portalu w blueprincie jest wzorcem do dopasowania, a nie opisem konkretnego produktu. Przed wyborem Equiniti, Computershare lub innego dostawcy trzeba porównać go z listą funkcji z faz 1 do 6.</p>
       <p class="src">Źródła: Miro, Figma</p>
     </article>
 
   </div>
+</section>
+
+<section id="blueprint">
+  <h2>Blueprint wg kategorii</h2>
+  <p>Układ z tablicy Miro „SAYE service blueprint": 5 torów (kategorii) w poprzek 6 faz usługi.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Kategoria</th><th>1. Projekt i zatwierdzenie planu</th><th>2. Zaproszenie i oferta</th><th>3. Zapis i umowa oszczędnościowa</th><th>4. Okres oszczędzania (3 lub 5 lat)</th><th>5. Dojrzałość i decyzja</th><th>6. Exercise i dostawa akcji</th></tr>
+      </thead>
+      <tbody>
+        <tr data-cat="pracownik"><th scope="row" class="cat">Pracownik</th><td>Czyta ogłoszenie o planie w intranecie</td><td>Otwiera zaproszenie, sprawdza cenę opcji i symulator</td><td>Wybiera kwotę miesięczną i okres, akceptuje warunki</td><td>Śledzi saldo, może wstrzymać wpłaty lub wycofać się z umowy</td><td>Decyduje: kupić akcje, odebrać oszczędności lub nic nie robić</td><td>Płaci z oszczędności, trzyma lub sprzedaje akcje</td></tr>
+        <tr data-cat="hr"><th scope="row" class="cat">Pracodawca i HR</th><td>Zarząd i akcjonariusze zatwierdzają plan i kryteria uprawnień</td><td>Ustala datę zaproszenia, listę uprawnionych i rabat do 20%</td><td>Komunikuje okno zapisów i odpowiada na pytania</td><td>Zgłasza odejścia, zmiany wymiaru czasu pracy i urlopy</td><td>Przypomina o terminie dojrzałości i 6-miesięcznym oknie</td><td>Rozlicza koszty planu oraz emisję lub zakup akcji</td></tr>
+        <tr data-cat="portal"><th scope="row" class="cat">Portal internetowy (portal dostawcy)</th><td class="portal">Konfiguracja planu: zasady, rabat, kalendarz, szablony</td><td class="portal">Portal z zaproszeniem, kalkulatorem i dokumentami</td><td class="portal">Formularz online, e-akceptacja i potwierdzenie zapisu</td><td class="portal">Pulpit salda, zmiany online i powiadomienia</td><td class="portal">Wybór opcji, symulacja kosztu i zysku</td><td class="portal">Zlecenie sprzedaży lub transfer akcji, potwierdzenia</td></tr>
+        <tr data-cat="admin"><th scope="row" class="cat">Zaplecze: administracja planu</th><td>Dokumentacja planu i przygotowanie zgłoszenia do HMRC</td><td>Import danych pracowników z HR, ustalenie ceny wykonania</td><td>Walidacja zapisów i przekazanie ich do savings carrier</td><td>Miesięczne potrącenia z płacy i uzgodnienie płatności</td><td>Wyliczenie salda i kontrola ważności opcji</td><td>Alokacja akcji, rozliczenie z brokerem, raportowanie</td></tr>
+        <tr data-cat="systemy"><th scope="row" class="cat">Systemy i organy zewnętrzne</th><td>HMRC: samocertyfikacja planu</td><td>Systemy HR i payroll jako źródło danych</td><td>Savings carrier: otwarcie umowy oszczędnościowej</td><td>Savings carrier: wpłaty i saldo, payroll</td><td>Savings carrier: wypłata salda i premii</td><td>Broker i rejestr akcji, HMRC: roczny raport ERS do 6 lipca</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="mockupy">
+  <h2>Mockupy z Figmy</h2>
+  <p>Odtworzone w HTML i CSS na podstawie plików z Figmy (kolory, teksty i układ z projektu). To nie są zrzuty ekranu. Dane są przykładowe.</p>
+
+  <h3 style="margin-top:24px">Diagram przepływu usługi</h3>
+  <div class="flow">
+    <div class="phase"><span class="b">1</span><h3>Plan design and approval</h3><div class="wp"><b>Web portal</b>Plan configuration: rules, discount, calendar, templates</div></div>
+    <div class="phase"><span class="b">2</span><h3>Invitation and offer</h3><div class="wp"><b>Web portal</b>Invitation, option price calculator and documents</div></div>
+    <div class="phase"><span class="b">3</span><h3>Enrolment and savings contract</h3><div class="wp"><b>Web portal</b>Online form, e-acceptance and enrolment confirmation</div></div>
+    <div class="phase"><span class="b">4</span><h3>Saving period (3 or 5 years)</h3><div class="wp"><b>Web portal</b>Balance dashboard, online changes and notifications</div></div>
+    <div class="phase"><span class="b">5</span><h3>Maturity and decision</h3><div class="wp"><b>Web portal</b>Exercise choice, cost and gain simulation</div></div>
+    <div class="phase"><span class="b">6</span><h3>Exercise and share delivery</h3><div class="wp"><b>Web portal</b>Sell order or share transfer, confirmations</div></div>
+  </div>
+
+  <h3 style="margin-top:32px">Ekran 1: Join the Sharesave plan</h3>
+  <figure>
+    <div class="mock" role="img" aria-label="Mockup ekranu Join the Sharesave plan">
+      <div class="hd"><b class="logo">Sharesave Portal</b><span class="nav"><b>My plans</b><span>Documents</span><span>Help</span><span class="user">Anna Kowalska</span></span></div>
+      <div class="bd">
+        <h3 class="t">Join the 2026 Sharesave plan</h3>
+        <p class="sub">Save monthly from your salary and buy shares at a fixed price in 3 or 5 years.</p>
+        <div class="cols j">
+          <div class="box">
+            <div class="lbl">Contract length</div>
+            <div class="opts"><span class="opt on">3 years</span><span class="opt">5 years</span></div>
+            <div class="lbl">Monthly savings</div>
+            <div class="inp">£150</div>
+            <p class="help">Between £5 and £500 per month, deducted from your salary.</p>
+            <div class="lbl">Option price</div>
+            <div>£4.20 per share, 20% below the market price of £5.25 at the invitation date.</div>
+            <div class="chk"><i aria-hidden="true">✓</i>I accept the plan rules and the tax conditions</div>
+            <span class="btn">Join plan</span>
+          </div>
+          <div class="box est">
+            <h4>Your estimate</h4>
+            <div class="row"><span>Total saved after 3 years</span><b>£5,400</b></div>
+            <div class="row"><span>Shares you can buy</span><b>1,285</b></div>
+            <div class="row"><span>Value at today's price</span><b>£6,746</b></div>
+            <div class="row"><span>Potential gain</span><b>£1,346</b></div>
+            <p class="mnote">Illustration only. The share price can go down, and you can always take your savings back instead.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Faza 2 i 3: zaproszenie i zapis. Kategoria: Portal, Pracownik.</figcaption>
+  </figure>
+
+  <h3>Ekran 2: My Sharesave dashboard</h3>
+  <figure>
+    <div class="mock" role="img" aria-label="Mockup ekranu My Sharesave">
+      <div class="hd"><b class="logo">Sharesave Portal</b><span class="nav"><b>My plans</b><span>Documents</span><span>Help</span><span class="user">Anna Kowalska</span></span></div>
+      <div class="bd">
+        <h3 class="t">My Sharesave</h3>
+        <p class="sub">2026 plan, 3 year contract</p>
+        <div class="stats">
+          <div class="box stat"><small>Saved so far</small><strong>£1,800</strong></div>
+          <div class="box stat"><small>Monthly savings</small><strong>£150</strong></div>
+          <div class="box stat"><small>Matures on</small><strong>1 Dec 2028</strong></div>
+        </div>
+        <div class="box" style="margin-bottom:16px">
+          <b>Progress: 12 of 36 payments</b>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="cols d2">
+          <div class="box">
+            <h4>Option details</h4>
+            <div class="row"><span>Option price</span><b>£4.20</b></div>
+            <div class="row"><span>Shares under option</span><b>1,285</b></div>
+            <div class="row"><span>Current share price</span><b>£5.25</b></div>
+          </div>
+          <div class="box">
+            <h4>Actions</h4>
+            <span class="btn out">Change monthly amount</span>
+            <span class="btn out">Pause payments</span>
+            <p class="mnote">At maturity you can buy shares at the option price or take your savings back.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Faza 4: okres oszczędzania. Kategoria: Portal, Pracownik.</figcaption>
+  </figure>
 </section>
 
 <section id="pokrycie">
@@ -177,5 +343,21 @@
 </footer>
 
 </div>
+<script>
+(function () {
+  var bar = document.getElementById('filters');
+  if (!bar) return;
+  bar.hidden = false;
+  var chips = bar.querySelectorAll('.chip');
+  var items = document.querySelectorAll('[data-cat]');
+  function apply(f) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === f)); });
+    items.forEach(function (el) {
+      el.hidden = f !== 'all' && el.dataset.cat.split(' ').indexOf(f) === -1;
+    });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { apply(c.dataset.filter); }); });
+})();
+</script>
 </body>
 </html>
