@@ -20,13 +20,13 @@ Otwórz `index.html` w przeglądarce. Strona nie wymaga budowania ani zależnoś
 
 ## Źródła
 
-- Miro: https://miro.com/app/board/uXjVEHqC-FI=/
-- FigJam: https://www.figma.com/board/tPCuEcfPXpoSAhCdEGEDHu/Claude-FigJam-Test
-- Figma: https://www.figma.com/design/AxZPjqCy6SBL9L4JxCUr6D/Claude-Figma-Test
+- Miro: blueprint usługi SAYE (plik prywatny)
+- FigJam: przepływ usługi z portalem (plik prywatny)
+- Figma: diagram przepływu i dwa ekrany portalu (plik prywatny)
 - HMRC: pełna lista w sekcji „Źródła" na stronie
 
 ## Uwagi
 
-- Linki do Miro i Figmy mogą wymagać dostępu do tych plików. Jeśli repozytorium ma być publiczne, sprawdź, czy chcesz ujawniać te linki.
+- Pliki w Miro i Figmie są prywatne, dlatego repozytorium nie zawiera linków do nich.
 - Dane na ekranach są przykładowe, a część założeń (rabat, limity wpłat, okno wykonania opcji, termin raportu ERS) czeka na weryfikację.
 - Strona nie stanowi porady prawnej ani podatkowej.
