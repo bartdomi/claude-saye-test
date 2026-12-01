@@ -4,7 +4,15 @@ Prosta strona statyczna z wnioskami z blueprintu usługi SAYE (Miro) oraz diagra
 
 ## Zawartość
 
-- `index.html`: strona z wnioskami, tabelą faz i ekranów, listą założeń do weryfikacji oraz źródłami
+- `index.html`: strona z wnioskami (z filtrem kategorii), macierzą blueprintu, mockupami z Figmy, tabelą faz i ekranów, listą założeń do weryfikacji oraz źródłami
+
+## Kategorie
+
+Kategorie to 5 torów blueprintu z Miro: Pracownik, Pracodawca i HR, Portal, Administracja planu, Systemy zewnętrzne. Filtr (przyciski nad wnioskami) działa na wnioskach i na macierzy blueprintu. Bez JavaScriptu widać wszystko.
+
+## Mockupy
+
+Trzy ramki z Figmy (diagram przepływu, ekrany „Join plan” i „My Sharesave”) są odtworzone w HTML i CSS, bez obrazów zewnętrznych.
 - `README.md`: ten plik
 
 ## Podgląd lokalny
