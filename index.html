@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAYE (Sharesave): wnioski z planów</title>
+<meta name="description" content="Wnioski z blueprintu usługi SAYE (Miro) oraz diagramów i ekranów portalu (Figma, FigJam), z odnośnikami do źródeł.">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --body: #595959;
+    --line: #e7e7e7;
+    --paper: #f7f7f7;
+    --blue: #305bab;
+    --blue-faint: #f0f5fd;
+    --blue-light: #c6dcff;
+    --purple-light: #dedaff;
+    --yellow-faint: #fffbed;
+    --yellow-dark: #af7e04;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 64px 0 32px; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 16px; }
+  h2 { font-size: 1.6rem; margin: 0 0 20px; }
+  h3 { font-size: 1.1rem; margin: 0 0 8px; }
+  p { margin: 0 0 12px; color: var(--body); }
+  a { color: var(--blue); }
+  section { padding: 32px 0; }
+  .lead { font-size: 1.15rem; max-width: 720px; }
+  .meta { font-size: 0.9rem; }
+  .grid { display: grid; gap: 16px; }
+  .card { background: var(--paper); border-radius: 12px; padding: 24px; }
+  .card .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--purple-light); font-weight: 700; margin-bottom: 12px;
+  }
+  .src { font-size: 0.9rem; margin: 8px 0 0; }
+  .src a { font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--blue-faint); color: var(--ink); }
+  td { color: var(--body); }
+  .scroll { overflow-x: auto; }
+  .note { background: var(--yellow-faint); border-radius: 12px; padding: 20px 24px; }
+  .note h3 { color: var(--yellow-dark); }
+  .note ul { margin: 8px 0 0; padding-left: 20px; color: var(--body); }
+  ul.links { padding-left: 20px; margin: 0; color: var(--body); }
+  ul.links li { margin-bottom: 8px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 48px; font-size: 0.9rem; }
+  @media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>SAYE (Sharesave): wnioski z planów</h1>
+  <p class="lead">Podsumowanie blueprintu usługi SAYE i dwóch ekranów portalu webowego, który ją obsługuje (np. u dostawcy takiego jak Equiniti czy Computershare). Każdy wniosek ma odnośnik do źródła.</p>
+  <p class="meta">Ostatnia aktualizacja: 1 grudnia 2026. Dane na ekranach są przykładowe.</p>
+</header>
+
+<section id="wnioski">
+  <h2>Wnioski</h2>
+  <div class="grid two">
+
+    <article class="card">
+      <span class="num">1</span>
+      <h3>Usługa ma 6 faz, a portal wspiera każdą z nich</h3>
+      <p>Od zatwierdzenia planu, przez zaproszenie, zapis i okres oszczędzania, po decyzję przy dojrzałości oraz wykonanie opcji i dostawę akcji. W każdej fazie portal pełni inną rolę: konfiguracja, oferta, formularz, saldo, symulacja, zlecenie.</p>
+      <p class="src">Źródła: <a href="https://miro.com/app/board/uXjVEHqC-FI=/">blueprint w Miro</a>, <a href="https://www.figma.com/board/tPCuEcfPXpoSAhCdEGEDHu/Claude-FigJam-Test">diagram we FigJam</a></p>
+    </article>
+
+    <article class="card">
+      <span class="num">2</span>
+      <h3>Portal łączy trzy strony i kilka systemów zewnętrznych</h3>
+      <p>Blueprint ma 5 torów: pracownik, pracodawca i HR, portal, administracja planu oraz systemy zewnętrzne (HR i payroll, savings carrier, broker i rejestr akcji, HMRC). Najwięcej ryzyka leży w przekazaniach danych między portalem a tymi systemami, dlatego integracje warto opisać jako pierwsze.</p>
+      <p class="src">Źródło: <a href="https://miro.com/app/board/uXjVEHqC-FI=/">blueprint w Miro</a></p>
+    </article>
+
+    <article class="card">
+      <span class="num">3</span>
+      <h3>Dwa ekrany pokrywają fazy 2 do 5, ale nie całość</h3>
+      <p>Ekran „Join plan" obsługuje zaproszenie i zapis, a „My Sharesave" okres oszczędzania. Brakuje ekranu decyzji przy dojrzałości (kupić akcje czy odebrać oszczędności) oraz widoków administratora dla faz 1 i 6.</p>
+      <p class="src">Źródło: <a href="https://www.figma.com/design/AxZPjqCy6SBL9L4JxCUr6D/Claude-Figma-Test">ekrany w Figmie</a></p>
+    </article>
+
+    <article class="card">
+      <span class="num">4</span>
+      <h3>Przepisy wyznaczają konfigurację planu</h3>
+      <p>Plan musi być otwarty dla wszystkich uprawnionych pracowników, zgłoszony do HMRC z samocertyfikacją i powiązany z umową oszczędnościową w banku lub building society. Po stronie raportowania dochodzi roczny raport ERS. Pracownik może zapłacić podatek od zysków kapitałowych przy sprzedaży akcji.</p>
+      <p class="src">Źródła: <a href="#zrodla-hmrc">wykaz źródeł HMRC poniżej</a></p>
+    </article>
+
+    <article class="card">
+      <span class="num">5</span>
+      <h3>Wybór dostawcy powinien wynikać z checklisty, nie z założeń</h3>
+      <p>Zakres funkcji portalu w blueprincie jest wzorcem do dopasowania, a nie opisem konkretnego produktu. Przed wyborem Equiniti, Computershare lub innego dostawcy trzeba porównać go z listą funkcji z faz 1 do 6.</p>
+      <p class="src">Źródła: <a href="https://miro.com/app/board/uXjVEHqC-FI=/">Miro</a>, <a href="https://www.figma.com/design/AxZPjqCy6SBL9L4JxCUr6D/Claude-Figma-Test">Figma</a></p>
+    </article>
+
+  </div>
+</section>
+
+<section id="pokrycie">
+  <h2>Fazy a ekrany portalu</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Faza</th><th>Rola portalu</th><th>Ekran w Figmie</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Projekt i zatwierdzenie planu</td><td>Konfiguracja planu: zasady, rabat, kalendarz, szablony</td><td>Brak</td></tr>
+        <tr><td>2. Zaproszenie i oferta</td><td>Zaproszenie, kalkulator ceny opcji, dokumenty</td><td>Join plan</td></tr>
+        <tr><td>3. Zapis i umowa oszczędnościowa</td><td>Formularz online, akceptacja, potwierdzenie zapisu</td><td>Join plan</td></tr>
+        <tr><td>4. Okres oszczędzania</td><td>Pulpit salda, zmiany online, powiadomienia</td><td>My Sharesave</td></tr>
+        <tr><td>5. Dojrzałość i decyzja</td><td>Wybór opcji, symulacja kosztu i zysku</td><td>Częściowo (informacja w My Sharesave), brak ekranu decyzji</td></tr>
+        <tr><td>6. Exercise i dostawa akcji</td><td>Zlecenie sprzedaży lub transfer akcji, potwierdzenia</td><td>Brak</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="nastepne-kroki">
+  <h2>Następne kroki</h2>
+  <ul class="links">
+    <li>Zaprojektować ekran decyzji przy dojrzałości z symulacją kosztu i zysku.</li>
+    <li>Opisać integracje: feed z HR i payroll, savings carrier, broker i rejestr akcji, HMRC.</li>
+    <li>Zaprojektować widoki administratora dla konfiguracji planu i rozliczenia akcji.</li>
+    <li>Przygotować checklistę wymagań i porównać z ofertą dostawców.</li>
+  </ul>
+</section>
+
+<section id="weryfikacja">
+  <div class="note">
+    <h3>Do zweryfikowania</h3>
+    <p>Poniższe założenia pochodzą z blueprintu i ekranów, ale nie mają tu jeszcze potwierdzenia w źródłach z listy:</p>
+    <ul>
+      <li>Rabat do 20% względem ceny rynkowej przy ustalaniu ceny opcji.</li>
+      <li>Limity wpłat miesięcznych (w ekranie: od £5 do £500).</li>
+      <li>Okno 6 miesięcy na wykonanie opcji po dojrzałości.</li>
+      <li>Termin rocznego raportu ERS (w blueprincie: 6 lipca).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="zrodla">
+  <h2>Źródła</h2>
+  <h3>Plany i projekty</h3>
+  <ul class="links">
+    <li><a href="https://miro.com/app/board/uXjVEHqC-FI=/">Miro: blueprint usługi SAYE</a></li>
+    <li><a href="https://www.figma.com/board/tPCuEcfPXpoSAhCdEGEDHu/Claude-FigJam-Test">FigJam: przepływ usługi z portalem</a></li>
+    <li><a href="https://www.figma.com/design/AxZPjqCy6SBL9L4JxCUr6D/Claude-Figma-Test">Figma: diagram przepływu i dwa ekrany portalu</a></li>
+  </ul>
+  <p class="meta">Linki do Miro i Figmy mogą wymagać dostępu do tych plików.</p>
+
+  <h3 id="zrodla-hmrc" style="margin-top:24px">Przepisy i wytyczne HMRC</h3>
+  <ul class="links">
+    <li><a href="https://www.gov.uk/guidance/how-employment-related-securities-work-if-youre-an-employer">GOV.UK: jak działają employment related securities (dla pracodawców)</a></li>
+    <li><a href="https://www.gov.uk/hmrc-internal-manuals/employee-tax-advantaged-share-scheme-user-manual/etassum30110">HMRC: Schedule 3 SAYE, wprowadzenie (ETASSUM30110)</a></li>
+    <li><a href="https://www.gov.uk/hmrc-internal-manuals/employee-tax-advantaged-share-scheme-user-manual/etassum37030">HMRC: zgłaszanie planu SAYE (ETASSUM37030)</a></li>
+    <li><a href="https://gov.uk/hmrc-internal-manuals/capital-gains-manual/cg56450">HMRC: SAYE share option schemes, zarys (CG56450)</a></li>
+    <li><a href="https://www.gov.uk/government/publications/save-as-you-earn-end-of-year-template/from-april-2027-save-as-you-earn-guidance-notes">HMRC: roczny raport ERS dla SAYE, wytyczne</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>Strona jest podsumowaniem roboczym i nie stanowi porady prawnej ani podatkowej.</p>
+</footer>
+
+</div>
+</body>
+</html>
